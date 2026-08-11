@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HullForge 自适应突破计划 | 专业量化交易方案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap');
+        body {
+            font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+        }
+        .section-header {
+            font-size: 2.1rem;
+            line-height: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .metric-card {
+            transition: transform 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        .metric-card:hover {
+            transform: translateY(-4px);
+        }
+        .nav-active {
+            color: #0ea5e9;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-sky-600 rounded-2xl flex items-center justify-center">
+                    <i class="fa-solid fa-chart-line text-white text-2xl"></i>
+                </div>
+                <div>
+                    <span class="font-semibold text-2xl tracking-tight">HullForge</span>
+                    <span class="text-sky-600 text-sm font-medium block -mt-1">自适应突破计划</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a href="#overview" class="hover:text-sky-600 transition-colors">方案概览</a>
+                <a href="#logic" class="hover:text-sky-600 transition-colors">核心逻辑</a>
+                <a href="#parameters" class="hover:text-sky-600 transition-colors">参数设置</a>
+                <a href="#flow" class="hover:text-sky-600 transition-colors">执行流程</a>
+                <a href="#risk" class="hover:text-sky-600 transition-colors">风险提示</a>
+            </div>
+            <div class="flex items-center gap-x-3">
+                <div class="px-4 py-1.5 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-3xl flex items-center gap-x-1.5">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>另类量化方案</span>
+                </div>
+                <button onclick="window.location.reload()" 
+                        class="px-5 py-2 text-sm font-semibold bg-white border border-slate-300 hover:bg-slate-50 rounded-3xl transition-all flex items-center gap-x-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden md:inline">下载完整包</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="max-w-screen-xl mx-auto px-6 pt-16 pb-12">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7">
+                <div class="inline-flex items-center gap-x-2 px-4 py-1.5 bg-sky-100 text-sky-700 rounded-3xl text-sm font-semibold mb-6">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span>基于动态市场数据构建 • 2026</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold tracking-tighter leading-none mb-4">
+                    HullForge<br>自适应突破计划
+                </h1>
+                <p class="max-w-lg text-xl text-slate-600 mb-8">
+                    一个另类、可执行的量化交易方案。采用滞后更低的赫尔移动平均线与客观的唐奇安通道突破相结合。
+                </p>
+                
+                <div class="flex flex-wrap items-center gap-4">
+                    <button onclick="document.getElementById('logic').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-8 py-4 bg-sky-600 hover:bg-sky-700 transition-all text-white font-semibold rounded-3xl flex items-center gap-x-3 shadow-lg shadow-sky-600/30">
+                        <span>查看核心逻辑</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button onclick="document.getElementById('parameters').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-7 py-4 border border-slate-300 hover:bg-white font-semibold rounded-3xl flex items-center gap-x-2 transition-all">
+                        <i class="fa-solid fa-sliders-h"></i>
+                        <span>参数配置</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="md:col-span-5">
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-2">
+                    <img src="../images/signal_judgment_chinese.jpg" alt="HullForge 信号判断示意图" 
+                         class="w-full rounded-3xl shadow-md">
+                    <div class="px-4 py-3 text-center">
+                        <span class="text-xs uppercase tracking-[1.5px] font-semibold text-slate-500">信号判断 • 清晰客观</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Highlights -->
+    <div class="max-w-screen-xl mx-auto px-6 pb-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="metric-card bg-white border border-slate-100 rounded-3xl p-6">
+                <div class="text-sky-600 mb-3"><i class="fa-solid fa-bolt text-3xl"></i></div>
+                <div class="font-semibold text-lg">滞后更低的趋势判断</div>
+                <div class="text-sm text-slate-500 mt-1">赫尔移动平均线提供更快、更平滑的方向信号</div>
+            </div>
+            <div class="metric-card bg-white border border-slate-100 rounded-3xl p-6">
+                <div class="text-emerald-600 mb-3"><i class="fa-solid fa-chart-bar text-3xl"></i></div>
+                <div class="font-semibold text-lg">客观突破信号</div>
+                <div class="text-sm text-slate-500 mt-1">唐奇安通道提供清晰、基于规则的入场触发</div>
+            </div>
+            <div class="metric-card bg-white border border-slate-100 rounded-3xl p-6">
+                <div class="text-amber-600 mb-3"><i class="fa-solid fa-shield-halved text-3xl"></i></div>
+                <div class="font-semibold text-lg">智能风险控制</div>
+                <div class="text-sm text-slate-500 mt-1">ATR动态止损 + 仓位管理 + 追踪逻辑</div>
+            </div>
+            <div class="metric-card bg-white border border-slate-100 rounded-3xl p-6">
+                <div class="text-violet-600 mb-3"><i class="fa-solid fa-sync text-3xl"></i></div>
+                <div class="font-semibold text-lg">完整可执行</div>
+                <div class="text-sm text-slate-500 mt-1">提供完整MT4与MT5智能交易系统代码</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overview -->
+    <div id="overview" class="max-w-screen-xl mx-auto px-6 pb-16">
+        <div class="bg-white rounded-3xl border border-slate-100 p-10">
+            <div class="max-w-3xl">
+                <h2 class="section-header tracking-tight mb-4">一个真正的另类方案</h2>
+                <p class="text-lg text-slate-600">
+                    本方案作为主流系统的另类选择而开发。它结合了<strong class="text-sky-700">赫尔移动平均线</strong>的响应特性与
+                    <strong class="text-sky-700">唐奇安通道</strong>的结构清晰度。结果是一个专注于趋势偏向确认和突破有效性的专注系统，同时保持稳健的波动率调整风险管理。
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <div class="inline-flex items-center gap-x-2 text-sm bg-slate-100 px-4 h-9 rounded-3xl">
+                        <i class="fa-solid fa-check text-emerald-500"></i> 
+                        <span class="font-medium">无RSI • 无CCI • 无布林带</span>
+                    </div>
+                    <div class="inline-flex items-center gap-x-2 text-sm bg-slate-100 px-4 h-9 rounded-3xl">
+                        <i class="fa-solid fa-check text-emerald-500"></i> 
+                        <span class="font-medium">自定义HMA实现</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Logic -->
+    <div id="logic" class="max-w-screen-xl mx-auto px-6 pb-16">
+        <h2 class="section-header tracking-tight mb-8 px-1">核心逻辑与信号条件</h2>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white border border-slate-100 rounded-3xl p-8">
+                <div class="flex items-center gap-x-3 mb-5">
+                    <div class="w-9 h-9 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <div>
+                        <span class="font-semibold text-xl">多头参与机会</span>
+                        <span class="block text-emerald-600 text-sm font-medium">看涨偏向</span>
+                    </div>
+                </div>
+                <ul class="space-y-3 text-[15px]">
+                    <li class="flex gap-3"><span class="font-mono text-emerald-600 mt-1">01</span> <span>HMA（21）上升：当前HMA值 &gt; 前一HMA值</span></li>
+                    <li class="flex gap-3"><span class="font-mono text-emerald-600 mt-1">02</span> <span>价格收盘突破唐奇安通道上轨（最近20根K线最高价）</span></li>
+                    <li class="flex gap-3"><span class="font-mono text-emerald-600 mt-1">03</span> <span>可选：成交量激增确认（成交量 &gt; 1.2倍20周期均值）</span></li>
+                </ul>
+                <div class="mt-6 pt-6 border-t text-sm text-slate-500">
+                    <strong>止损：</strong> 入场价 − 1.5 × ATR(14)<br>
+                    <strong>止盈：</strong> 入场价 + (入场价 − 止损) × 2.0（或追踪）
+                </div>
+            </div>
+            
+            <div class="bg-white border border-slate-100 rounded-3xl p-8">
+                <div class="flex items-center gap-x-3 mb-5">
+                    <div class="w-9 h-9 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+                    </div>
+                    <div>
+                        <span class="font-semibold text-xl">空头参与机会</span>
+                        <span class="block text-rose-600 text-sm font-medium">看跌偏向</span>
+                    </div>
+                </div>
+                <ul class="space-y-3 text-[15px]">
+                    <li class="flex gap-3"><span class="font-mono text-rose-600 mt-1">01</span> <span>HMA（21）下降：当前HMA值 &lt; 前一HMA值</span></li>
+                    <li class="flex gap-3"><span class="font-mono text-rose-600 mt-1">02</span> <span>价格收盘跌破唐奇安通道下轨（最近20根K线最低价）</span></li>
+                    <li class="flex gap-3"><span class="font-mono text-rose-600 mt-1">03</span> <span>可选：成交量激增确认</span></li>
+                </ul>
+                <div class="mt-6 pt-6 border-t text-sm text-slate-500">
+                    <strong>止损：</strong> 入场价 + 1.5 × ATR(14)<br>
+                    <strong>止盈：</strong> 入场价 − (止损 − 入场价) × 2.0（或追踪）
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-6 bg-white border border-slate-100 rounded-3xl p-6 text-sm">
+            <div class="flex items-start gap-4">
+                <i class="fa-solid fa-info-circle text-sky-600 mt-1"></i>
+                <div>
+                    <span class="font-semibold">仓位管理要点：</span> 每笔参与风险1% • ATR动态手数 • +1R时移至保本 • 使用唐奇安或ATR追踪 • 基础版本单笔管理
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parameters -->
+    <div id="parameters" class="max-w-screen-xl mx-auto px-6 pb-16">
+        <h2 class="section-header tracking-tight mb-6 px-1">参数设置与配置</h2>
+        
+        <div class="bg-white border border-slate-100 rounded-3xl overflow-hidden">
+            <table class="w-full">
+                <thead>
+                    <tr class="bg-slate-100 text-left">
+                        <th class="py-4 px-8 font-semibold text-sm">参数名称</th>
+                        <th class="py-4 px-6 font-semibold text-sm">默认值</th>
+                        <th class="py-4 px-6 font-semibold text-sm">说明</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y text-sm">
+                    <tr>
+                        <td class="py-4 px-8 font-medium">HMA_Period</td>
+                        <td class="py-4 px-6 font-mono">21</td>
+                        <td class="py-4 px-6 text-slate-600">赫尔移动平均线周期。比传统均线滞后更低。</td>
+                    </tr>
+                    <tr>
+                        <td class="py-4 px-8 font-medium">Donchian_Period</td>
+                        <td class="py-4 px-6 font-mono">20</td>
+                        <td class="py-4 px-6 text-slate-600">用于计算最高价/最低价的回溯周期，检测突破。</td>
+                    </tr>
+                    <tr>
+                        <td class="py-4 px-8 font-medium">ATR_Period / Multiplier</td>
+                        <td class="py-4 px-6 font-mono">14 / 1.5</td>
+                        <td class="py-4 px-6 text-slate-600">用于波动率测量和动态止损距离。</td>
+                    </tr>
+                    <tr>
+                        <td class="py-4 px-8 font-medium">Risk_Reward_Ratio</td>
+                        <td class="py-4 px-6 font-mono">2.0</td>
+                        <td class="py-4 px-6 text-slate-600">初始止盈相对于初始风险的倍数。</td>
+                    </tr>
+                    <tr>
+                        <td class="py-4 px-8 font-medium">Risk_Percent</td>
+                        <td class="py-4 px-6 font-mono">1.0</td>
+                        <td class="py-4 px-6 text-slate-600">每笔参与风险的账户资金百分比。</td>
+                    </tr>
+                    <tr>
+                        <td class="py-4 px-8 font-medium">Volume Filter</td>
+                        <td class="py-4 px-6 font-mono">可选 (20 / 1.2)</td>
+                        <td class="py-4 px-6 text-slate-600">通过成交量激增进行额外确认（外汇品种建议测试或关闭）。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="text-xs text-slate-500 mt-3 px-1">MT4与MT5智能交易系统中所有参数均已暴露，并附带中英双语注释，方便配置。</p>
+    </div>
+
+    <!-- Execution Flow -->
+    <div id="flow" class="max-w-screen-xl mx-auto px-6 pb-16">
+        <h2 class="section-header tracking-tight mb-6 px-1">执行顺序</h2>
+        <div class="bg-white border border-slate-100 rounded-3xl p-8">
+            <img src="../images/execution_sequence_chinese.jpg" alt="HullForge 执行顺序流程图" class="w-full max-w-4xl mx-auto rounded-2xl shadow">
+            <div class="text-center mt-4 text-sm text-slate-500">从市场分析到仓位管理的清晰步骤流程</div>
+        </div>
+    </div>
+
+    <!-- How to Use -->
+    <div class="max-w-screen-xl mx-auto px-6 pb-16">
+        <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-10">
+            <h3 class="font-bold text-3xl mb-6">如何实施本方案</h3>
+            <div class="grid md:grid-cols-3 gap-8 text-sm">
+                <div>
+                    <div class="font-semibold mb-2 text-sky-400">1. 加载智能交易系统</div>
+                    <p class="text-slate-300">在目标图表和时间框架（推荐H4或日线）上加载提供的MT4或MT5 EA。</p>
+                </div>
+                <div>
+                    <div class="font-semibold mb-2 text-sky-400">2. 配置与优化</div>
+                    <p class="text-slate-300">在输入参数选项卡中调整设置。从默认值开始。在多个品种和市场条件下充分回测。</p>
+                </div>
+                <div>
+                    <div class="font-semibold mb-2 text-sky-400">3. 监控与管理</div>
+                    <p class="text-slate-300">EA负责入场、初始止损和基础追踪。监控整体风险敞口，并根据方案规则调整风险参数。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Risk -->
+    <div id="risk" class="max-w-screen-xl mx-auto px-6 pb-20">
+        <div class="bg-amber-50 border border-amber-200 rounded-3xl p-8 text-sm">
+            <div class="flex gap-4">
+                <i class="fa-solid fa-exclamation-triangle text-amber-600 text-2xl mt-0.5"></i>
+                <div>
+                    <h4 class="font-semibold text-amber-800 mb-2">重要风险披露与免责声明</h4>
+                    <p class="text-amber-700 leading-relaxed">
+                        参与金融市场交易涉及重大损失风险，并非适合所有投资者。过往表现不代表未来结果。本方案、代码、可视化材料仅供教育、研究和说明 purposes。
+                        不构成任何财务、投资或交易建议。
+                        <br><br>
+                        请始终进行独立尽职调查，在模拟账户上充分回测，并考虑个人财务状况与风险承受能力。切勿冒超出承受能力的风险。开发者与分发者对使用本方案或任何交易计划所产生的任何损失不承担责任。
+                    </p>
+                    <div class="mt-4 text-xs text-amber-600">© 2026 • 专业量化方案 • 仅供教育使用</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t py-8 text-center text-xs text-slate-500">
+        HullForge 自适应突破计划 • 另类量化系统 • 仅供教育分享使用
+    </footer>
+</body>
+</html>

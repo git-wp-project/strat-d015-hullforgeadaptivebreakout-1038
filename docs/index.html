@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HullForge Adaptive Breakout | Professional Quantitative Trading Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        :root {
+            --primary: #0ea5e9;
+        }
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+        }
+        .section-header {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+        .metric-card {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .metric-card:hover {
+            transform: translateY(-4px);
+        }
+        .nav-active {
+            color: #0ea5e9;
+            font-weight: 600;
+        }
+        .trading-gradient {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c8 100%);
+        }
+        .code-block {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+        .info-box {
+            background: linear-gradient(to right, #f8fafc, #ffffff);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-sky-600 rounded-2xl flex items-center justify-center">
+                    <i class="fa-solid fa-chart-line text-white text-2xl"></i>
+                </div>
+                <div>
+                    <span class="font-display text-2xl font-semibold tracking-tight">HullForge</span>
+                    <span class="text-sky-600 text-sm font-medium block -mt-1">Adaptive Breakout</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a href="#overview" class="hover:text-sky-600 transition-colors">Overview</a>
+                <a href="#logic" class="hover:text-sky-600 transition-colors">Core Logic</a>
+                <a href="#parameters" class="hover:text-sky-600 transition-colors">Parameters</a>
+                <a href="#flow" class="hover:text-sky-600 transition-colors">Execution Flow</a>
+                <a href="#risk" class="hover:text-sky-600 transition-colors">Risk &amp; Disclaimer</a>
+            </div>
+            <div class="flex items-center gap-x-3">
+                <div class="px-4 py-1.5 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-3xl flex items-center gap-x-1.5">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Alternative System</span>
+                </div>
+                <button onclick="window.location.reload()" 
+                        class="px-5 py-2 text-sm font-semibold bg-white border border-slate-300 hover:bg-slate-50 rounded-3xl transition-all flex items-center gap-x-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden md:inline">Download Pack</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="max-w-screen-xl mx-auto px-6 pt-16 pb-12">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-7">
+                <div class="inline-flex items-center gap-x-2 px-4 py-1.5 bg-sky-100 text-sky-700 rounded-3xl text-sm font-semibold mb-6">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span>Built with Dynamic Market Data • 2026</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-display font-bold tracking-tighter leading-none mb-4">
+                    HullForge<br>Adaptive Breakout
+                </h1>
+                <p class="max-w-lg text-xl text-slate-600 mb-8">
+                    An alternative, executable quantitative trading plan designed for precision. 
+                    Leverages lag-reduced Hull Moving Average and objective Donchian breakouts.
+                </p>
+                
+                <div class="flex flex-wrap items-center gap-4">
+                    <button onclick="document.getElementById('logic').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-8 py-4 bg-sky-600 hover:bg-sky-700 transition-all text-white font-semibold rounded-3xl flex items-center gap-x-3 shadow-lg shadow-sky-600/30">
+                        <span>Explore Core Logic</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button onclick="document.getElementById('parameters').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-7 py-4 border border-slate-300 hover:bg-white font-semibold rounded-3xl flex items-center gap-x-2 transition-all">
+                        <i class="fa-solid fa-sliders-h"></i>
+                        <span>View Parameters</span>
+                    </button>
+                </div>
+                
+                <div class="mt-8 flex items-center gap-x-6 text-sm">
+                    <div class="flex -space-x-2">
+                        <div class="w-7 h-7 bg-slate-200 rounded-full border border-white overflow-hidden"><img src="https://i.pravatar.cc/28?img=28" class="w-full h-full object-cover"></div>
+                        <div class="w-7 h-7 bg-slate-200 rounded-full border border-white overflow-hidden"><img src="https://i.pravatar.cc/28?img=47" class="w-full h-full object-cover"></div>
+                        <div class="w-7 h-7 bg-slate-200 rounded-full border border-white overflow-hidden"><img src="https://i.pravatar.cc/28?img=12" class="w-full h-full object-cover"></div>
+                    </div>
+                    <div class="text-slate-500 text-sm">Trusted by quantitative traders &amp; analysts</div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-5">
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-2">
+                    <img src="../images/signal_judgment_english.jpg" alt="HullForge Signal Judgment Illustration" 
+                         class="w-full rounded-3xl shadow-md">
+                    <div class="px-4 py-3 text-center">
+                        <span class="text-xs uppercase tracking-[1.5px] font-semibold text-slate-500">Signal Judgment • Clean &amp; Objective</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Highlights -->
+    <div class="max-w-screen-xl mx-auto px-6 pb-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="metric-card bg-white border border-slate-100 rounded-3xl p-6">
+                <div class="text-sky-600 mb-3"><i class="fa-solid fa-bolt text-3xl"></i></div>
+                <div class="font-semibold text-lg">Lag-Reduced Trend</div>
+                <div class="text-sm text-slate-500 mt-1">Hull Moving Average provides faster, smoother direction signals</div>
+            </div>
+            <div class="metric-card bg-white border border-slate-100 rounded-3xl p-6">
+                <div class="text-emerald-600 mb-3"><i class="fa-solid fa-chart-bar text-3xl"></i></div>
+                <div class="font-semibold text-lg">Objective Breakouts</div>
+                <div class="text-sm text-slate-500 mt-1">Donchian Channels deliver clear, rule-based entry triggers</div>
+            </div>
+            <div class="metric-card bg-white border border-slate-100 rounded-3xl p-6">
+                <div class="text-amber-600 mb-3"><i class="fa-solid fa-shield-halved text-3xl"></i></div>
+                <div class="font-semibold text-lg">Smart Risk Control</div>
+                <div class="text-sm text-slate-500 mt-1">ATR-based stops + dynamic position sizing + trailing logic</div>
+            </div>
+            <div class="metric-card bg-white border border-slate-100 rounded-3xl p-6">
+                <div class="text-violet-600 mb-3"><i class="fa-solid fa-sync text-3xl"></i></div>
+                <div class="font-semibold text-lg">Fully Executable</div>
+                <div class="text-sm text-slate-500 mt-1">Complete MT4 &amp; MT5 Expert Advisors included</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overview -->
+    <div id="overview" class="max-w-screen-xl mx-auto px-6 pb-16">
+        <div class="bg-white rounded-3xl border border-slate-100 p-10">
+            <div class="max-w-3xl">
+                <h2 class="section-header tracking-tight mb-4">A Truly Alternative Approach</h2>
+                <p class="text-lg text-slate-600">
+                    This plan was developed as an alternative to mainstream systems. It combines the responsive properties of the 
+                    <span class="font-semibold text-sky-700">Hull Moving Average</span> with the structural clarity of 
+                    <span class="font-semibold text-sky-700">Donchian Channels</span>. 
+                    The result is a focused system that emphasizes trend bias confirmation and breakout validity while maintaining 
+                    robust volatility-adjusted risk management.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <div class="inline-flex items-center gap-x-2 text-sm bg-slate-100 px-4 h-9 rounded-3xl">
+                        <i class="fa-solid fa-check text-emerald-500"></i> 
+                        <span class="font-medium">No RSI • No CCI • No Bollinger Bands</span>
+                    </div>
+                    <div class="inline-flex items-center gap-x-2 text-sm bg-slate-100 px-4 h-9 rounded-3xl">
+                        <i class="fa-solid fa-check text-emerald-500"></i> 
+                        <span class="font-medium">Custom HMA Implementation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Logic -->
+    <div id="logic" class="max-w-screen-xl mx-auto px-6 pb-16">
+        <h2 class="section-header tracking-tight mb-8 px-1">Core Logic &amp; Signal Conditions</h2>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- Long -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-8">
+                <div class="flex items-center gap-x-3 mb-5">
+                    <div class="w-9 h-9 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <div>
+                        <span class="font-semibold text-xl">Upside Participation Opportunity</span>
+                        <span class="block text-emerald-600 text-sm font-medium">Bullish Bias</span>
+                    </div>
+                </div>
+                <ul class="space-y-3 text-[15px]">
+                    <li class="flex gap-3"><span class="font-mono text-emerald-600 mt-1">01</span> <span>HMA (21) is rising: current HMA value &gt; previous HMA value</span></li>
+                    <li class="flex gap-3"><span class="font-mono text-emerald-600 mt-1">02</span> <span>Price closes above Donchian Upper Band (highest high of last 20 bars)</span></li>
+                    <li class="flex gap-3"><span class="font-mono text-emerald-600 mt-1">03</span> <span>Optional: Volume surge confirmation (volume &gt; 1.2 × 20-period MA)</span></li>
+                </ul>
+                <div class="mt-6 pt-6 border-t text-sm text-slate-500">
+                    <strong>Stop Loss:</strong> Entry price − 1.5 × ATR(14)<br>
+                    <strong>Take Profit:</strong> Entry + (Entry − SL) × 2.0 (or trail)
+                </div>
+            </div>
+            
+            <!-- Short -->
+            <div class="bg-white border border-slate-100 rounded-3xl p-8">
+                <div class="flex items-center gap-x-3 mb-5">
+                    <div class="w-9 h-9 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+                    </div>
+                    <div>
+                        <span class="font-semibold text-xl">Downside Participation Opportunity</span>
+                        <span class="block text-rose-600 text-sm font-medium">Bearish Bias</span>
+                    </div>
+                </div>
+                <ul class="space-y-3 text-[15px]">
+                    <li class="flex gap-3"><span class="font-mono text-rose-600 mt-1">01</span> <span>HMA (21) is falling: current HMA value &lt; previous HMA value</span></li>
+                    <li class="flex gap-3"><span class="font-mono text-rose-600 mt-1">02</span> <span>Price closes below Donchian Lower Band (lowest low of last 20 bars)</span></li>
+                    <li class="flex gap-3"><span class="font-mono text-rose-600 mt-1">03</span> <span>Optional: Volume surge confirmation</span></li>
+                </ul>
+                <div class="mt-6 pt-6 border-t text-sm text-slate-500">
+                    <strong>Stop Loss:</strong> Entry price + 1.5 × ATR(14)<br>
+                    <strong>Take Profit:</strong> Entry − (SL − Entry) × 2.0 (or trail)
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-6 bg-white border border-slate-100 rounded-3xl p-6 text-sm">
+            <div class="flex items-start gap-4">
+                <i class="fa-solid fa-info-circle text-sky-600 mt-1"></i>
+                <div>
+                    <span class="font-semibold">Position Management Highlights:</span> 1% risk per participation • Dynamic lot sizing via ATR • Breakeven move at +1R • Trailing via Donchian or ATR • One position management at a time in base version.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parameters -->
+    <div id="parameters" class="max-w-screen-xl mx-auto px-6 pb-16">
+        <h2 class="section-header tracking-tight mb-6 px-1">Parameters &amp; Configuration</h2>
+        
+        <div class="bg-white border border-slate-100 rounded-3xl overflow-hidden">
+            <table class="w-full">
+                <thead>
+                    <tr class="bg-slate-100 text-left">
+                        <th class="py-4 px-8 font-semibold text-sm">Parameter</th>
+                        <th class="py-4 px-6 font-semibold text-sm">Default Value</th>
+                        <th class="py-4 px-6 font-semibold text-sm">Description</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y text-sm">
+                    <tr>
+                        <td class="py-4 px-8 font-medium">HMA_Period</td>
+                        <td class="py-4 px-6 font-mono">21</td>
+                        <td class="py-4 px-6 text-slate-600">Hull Moving Average length. Lower lag than traditional MAs.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-4 px-8 font-medium">Donchian_Period</td>
+                        <td class="py-4 px-6 font-mono">20</td>
+                        <td class="py-4 px-6 text-slate-600">Lookback for highest high / lowest low breakout levels.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-4 px-8 font-medium">ATR_Period / Multiplier</td>
+                        <td class="py-4 px-6 font-mono">14 / 1.5</td>
+                        <td class="py-4 px-6 text-slate-600">Volatility measurement for dynamic stop loss placement.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-4 px-8 font-medium">Risk_Reward_Ratio</td>
+                        <td class="py-4 px-6 font-mono">2.0</td>
+                        <td class="py-4 px-6 text-slate-600">Initial reward target relative to initial risk.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-4 px-8 font-medium">Risk_Percent</td>
+                        <td class="py-4 px-6 font-mono">1.0</td>
+                        <td class="py-4 px-6 text-slate-600">Percentage of account risked per individual participation.</td>
+                    </tr>
+                    <tr>
+                        <td class="py-4 px-8 font-medium">Volume Filter</td>
+                        <td class="py-4 px-6 font-mono">Optional (20 / 1.2)</td>
+                        <td class="py-4 px-6 text-slate-600">Additional confirmation via volume surge (disable for forex if tick volume unreliable).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="text-xs text-slate-500 mt-3 px-1">All parameters are exposed in both MT4 and MT5 EAs with bilingual comments for easy configuration.</p>
+    </div>
+
+    <!-- Execution Flow -->
+    <div id="flow" class="max-w-screen-xl mx-auto px-6 pb-16">
+        <h2 class="section-header tracking-tight mb-6 px-1">Execution Sequence</h2>
+        <div class="bg-white border border-slate-100 rounded-3xl p-8">
+            <img src="../images/execution_sequence_english.jpg" alt="HullForge Execution Sequence Flowchart" class="w-full max-w-4xl mx-auto rounded-2xl shadow">
+            <div class="text-center mt-4 text-sm text-slate-500">Clear step-by-step process from market analysis to position management</div>
+        </div>
+    </div>
+
+    <!-- How to Use -->
+    <div class="max-w-screen-xl mx-auto px-6 pb-16">
+        <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-10">
+            <h3 class="font-display text-3xl mb-6">How to Implement</h3>
+            <div class="grid md:grid-cols-3 gap-8 text-sm">
+                <div>
+                    <div class="font-semibold mb-2 text-sky-400">1. Attach EA</div>
+                    <p class="text-slate-300">Load the provided MT4 or MT5 Expert Advisor on your desired chart and timeframe (recommended H4 or Daily for swing-style participation).</p>
+                </div>
+                <div>
+                    <div class="font-semibold mb-2 text-sky-400">2. Configure &amp; Optimize</div>
+                    <p class="text-slate-300">Adjust parameters in the Inputs tab. Start with defaults. Backtest thoroughly across multiple instruments and market conditions.</p>
+                </div>
+                <div>
+                    <div class="font-semibold mb-2 text-sky-400">3. Monitor &amp; Manage</div>
+                    <p class="text-slate-300">The EA handles entries, initial stops, and basic trailing. Monitor overall exposure and adjust risk settings according to your plan rules.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Risk Disclaimer -->
+    <div id="risk" class="max-w-screen-xl mx-auto px-6 pb-20">
+        <div class="bg-amber-50 border border-amber-200 rounded-3xl p-8 text-sm">
+            <div class="flex gap-4">
+                <i class="fa-solid fa-exclamation-triangle text-amber-600 text-2xl mt-0.5"></i>
+                <div>
+                    <h4 class="font-semibold text-amber-800 mb-2">Important Risk Disclosure &amp; Disclaimer</h4>
+                    <p class="text-amber-700 leading-relaxed">
+                        Trading and participation in financial markets involve substantial risk of loss and are not suitable for all investors. 
+                        Past performance is not indicative of future results. The plan, codes, visuals, and materials provided are for 
+                        educational, research, and illustrative purposes only. They do not constitute financial, investment, or trading advice.
+                        <br><br>
+                        Always conduct your own due diligence, backtest extensively on demo accounts, and consider your personal financial situation 
+                        and risk tolerance. Never risk more capital than you can afford to lose. The developer and distributor assume no liability 
+                        for any losses incurred through the use of this or any trading plan.
+                    </p>
+                    <div class="mt-4 text-xs text-amber-600">© 2026 • Professional Quantitative Plan • For Educational Use</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t py-8 text-center text-xs text-slate-500">
+        HullForge Adaptive Breakout Plan • Alternative Quantitative System • All rights reserved for educational sharing.
+    </footer>
+
+    <script>
+        // Simple Tailwind script if needed
+        console.log('%c[HullForge] Professional English HTML page loaded successfully.', 'color:#64748b');
+    </script>
+</body>
+</html>
